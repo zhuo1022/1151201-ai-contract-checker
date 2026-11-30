@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
+/* ───────────── 紙張風格色票：淡藍色紙 + 深藍墨水 + 紅筆批註 ───────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #f2f6fb; /* 頁面底色：淡藍紙 */
+  --paper-2: #e6edf6; /* 次要區塊 */
+  --sheet: #fbfcfe; /* 一張張的文件 */
+  --ink: #15233f; /* 深藍墨水 */
+  --ink-muted: #5a6a82;
+  --rule: #d3ddea; /* 格線、邊框 */
+  --accent: #2c5aa0; /* 藍色鋼筆 */
+  --accent-soft: #dbe7f6;
+  --redpen: #b42318;
+  --redpen-soft: #fbe7e4;
+  --caution: #94640a;
+  --caution-soft: #fbf0d4;
+  --approve: #1f6e4c;
+  --approve-soft: #def0e6;
+  --marker: #cfe0f6; /* 淡藍螢光筆 */
+  --shadow: 21 40 75;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #0e1420;
+    --paper-2: #131b29;
+    --sheet: #18212f;
+    --ink: #e2e9f4;
+    --ink-muted: #93a2b8;
+    --rule: #2a3547;
+    --accent: #8db4ec;
+    --accent-soft: #1d2e48;
+    --redpen: #f2836f;
+    --redpen-soft: #3a1f22;
+    --caution: #e5bf62;
+    --caution-soft: #362c15;
+    --approve: #7cc7a2;
+    --approve-soft: #15302a;
+    --marker: #26426c;
+    --shadow: 0 0 0;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-redpen: var(--redpen);
+  --color-redpen-soft: var(--redpen-soft);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-approve: var(--approve);
+  --color-approve-soft: var(--approve-soft);
+  --color-marker: var(--marker);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-noto-serif-tc), "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+::selection {
+  background: var(--marker);
+}
+
+/* 紙張纖維顆粒（偏冷色） */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.3 0 0 0 0 0.5 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 一張文件的陰影 */
+.shadow-sheet {
+  box-shadow:
+    0 1px 0 rgb(var(--shadow) / 0.04),
+    0 24px 48px -24px rgb(var(--shadow) / 0.3);
+}
+
+/* 橫線信紙 */
+.bg-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2rem - 1px),
+    var(--rule) calc(2rem - 1px),
+    var(--rule) 2rem
+  );
+}
+
+/* 雙線（公文、合約常見的分隔線） */
+.rule-double {
+  border-style: double;
+  border-color: var(--rule);
+}
+
+/* 紅筆波浪底線 */
+.redline {
+  text-decoration: underline wavy var(--redpen);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+/* 螢光筆 */
+.marker {
+  background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%);
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.6);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-14deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-14deg) scale(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stamp {
+  animation: stamp-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both;
+}
+
+.animate-rise {
+  animation: rise-in 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stamp,
+  .animate-rise {
+    animation: none;
+  }
 }
